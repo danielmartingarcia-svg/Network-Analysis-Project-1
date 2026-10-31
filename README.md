@@ -19,3 +19,13 @@ Time experienced by clients.
 3. Reduce the design matrix $X_0$ as follows. Use a tree-based method to select the top 20 features, which produces the design matrix $X'$. Now using $X'$ and $Y$, create the new matrix $Z = (X',Y)$ through horizontal concatenation. Create a correlation matrix of $Z$, which is a square matrix whose cells (i,j) show the correlation value between feature column i and feature column j. Plot a heatmap of the correlation matrix. Describe and comment on your observations of this heatmap plot. **You will use the reduced matrix $X'$ in Task II.**
 
 4. From the above heatmap, choose two features, one with the highest correlation (close to 1 or -1) with the target and one with the lowest correlation (close to 0). We call the feature with the highest correlation $F_h$ and the feature with the lowest correlation $F_l$. Plot the joint distribution of $F_h$ and the target $Y$ and the joint distribution of $F_l$ and the target $Y$. Compare these distribution plots and explain your observations. (To produce a joint distribution density plot, use the seaborn library and set the "kind" parameter to "hex" or "kde".)
+
+# Task II - Estimating Service Metrics from Device Statistics
+
+1. **Model Training:** Train three models $M_1, M_2, M_3$ based on the data $Z = (X', Y)$ using the methods linear regression, random forest regression, and neural network regression. Train and test your models $M_i$ with the *validation-set technique*: you split the set of observations into two parts, the *training set* for computing the model $M_i$ and the *test set* for evaluating the accuracy of $M_i$. From the complete set of observations, you select uniformly at random 70% of the observations to form the training set and then assign the remaining 30% to the test set.
+
+2. **Model Accuracy:** Compute the *estimation error* of the models $M_i$ on the test set. We define the estimation error as the $\text{Normalized Mean Absolute Error } (NMAE) = \frac{1}{\bar{y}} \left( \frac{1}{m} \sum_{j=1}^{m} |y_j - \hat{y}_j| \right)$, whereby $\hat{y}_j$ is the model estimation for the measured service metric $y_j$, and $\bar{y}$ is the average of the observations $y_j$ of the test set. Note that $\hat{y}_j = M_i(x_j)$.
+
+3. **Model Evaluation:** Provide this evaluation of accuracy for all three methods. For neural network regression, describe how you perform a hyperparameter search and identify effective hyperparameters that give the best accuracy for your trace.
+
+4. As a baseline for $M_i$, use a naïve method which relies on $Y$ values only. For each $x$ in the test set, it predicts a constant value $\bar{y}_{tr}$ which is the mean of the samples $y_j$ in the training set. Apply the naïve method and compute the NMAE for the test set.
