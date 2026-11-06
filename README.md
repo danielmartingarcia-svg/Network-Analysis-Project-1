@@ -29,3 +29,15 @@ Time experienced by clients.
 3. **Model Evaluation:** Provide this evaluation of accuracy for all three methods. For neural network regression, describe how you perform a hyperparameter search and identify effective hyperparameters that give the best accuracy for your trace.
 
 4. As a baseline for $M_i$, use a naïve method which relies on $Y$ values only. For each $x$ in the test set, it predicts a constant value $\bar{y}_{tr}$ which is the mean of the samples $y_j$ in the training set. Apply the naïve method and compute the NMAE for the test set.
+
+5. **Time series plot:** Choose one method (either linear regression, random forest, or neural network) and produce a time series plot that shows both the measurements and the model estimations for the target on the test set. Show also the prediction of the naïve method (see Figure 1). For this plot choose a time interval with 1 000 samples of the test set and sort the samples according to time stamps.
+
+6. Produce a density plot and a histogram for the target values on the test set. Set the bin size of the histogram to 1 frame for Video Frame Rate or 1 ms for Response Time.
+
+7. Produce a density plot of the estimation errors $y_j - \hat{y}_j$ from the test set evaluation for all models $M_1, M_2, M_3$ on the same figure.
+
+8. Based on the above results, figures, and graphs, discuss and compare the accuracy and computational overhead of estimating the target metric for the regression methods you used. You can measure the computational overhead as the training time of the model.
+
+9. Optional
+
+10. **Engineering perspective:** Give a use case where you would use a linear model for prediction and a use case where you would choose a random forest model. Explain your choices.
