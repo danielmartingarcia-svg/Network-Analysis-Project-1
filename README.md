@@ -20,7 +20,7 @@ Time experienced by clients.
 
 4. From the above heatmap, choose two features, one with the highest correlation (close to 1 or -1) with the target and one with the lowest correlation (close to 0). We call the feature with the highest correlation $F_h$ and the feature with the lowest correlation $F_l$. Plot the joint distribution of $F_h$ and the target $Y$ and the joint distribution of $F_l$ and the target $Y$. Compare these distribution plots and explain your observations. (To produce a joint distribution density plot, use the seaborn library and set the "kind" parameter to "hex" or "kde".)
 
-# Task II - Estimating Service Metrics from Device Statistics
+### Task II: Estimating Service Metrics from Device Statistics
 
 1. **Model Training:** Train three models $M_1, M_2, M_3$ based on the data $Z = (X', Y)$ using the methods linear regression, random forest regression, and neural network regression. Train and test your models $M_i$ with the *validation-set technique*: you split the set of observations into two parts, the *training set* for computing the model $M_i$ and the *test set* for evaluating the accuracy of $M_i$. From the complete set of observations, you select uniformly at random 70% of the observations to form the training set and then assign the remaining 30% to the test set.
 
@@ -41,3 +41,25 @@ Time experienced by clients.
 9. Optional
 
 10. **Engineering perspective:** Give a use case where you would use a linear model for prediction and a use case where you would choose a random forest model. Explain your choices.
+
+### Task III: Studying the Impact of Data Pre-processing and Outlier Removal on the Prediction Accuracy
+
+1. In Task I, you performed six different forms of pre-processing on the collected device measurements X. Together with the unprocessed measurements, you have seven different design matrices $X_{0},...,X_{6}$.
+
+
+2. Perform a comparative study to find out which of the pre-processing methods performs best in terms of prediction accuracy. Study this issue for linear regression and random forest regression. Which pre-processing method works well for both regression methods?
+
+
+3. (Optional) In Step 2, use LASSO or ridge regression and compare the results with those from linear regression. Do you observe any difference? Explain why differences might occur.
+
+
+4. Detect and remove outliers. Take the design matrix $X_{5}$, whose feature columns are standardized. We call a sample an outlier when one of its components has an absolute value larger than a given threshold T. Plot the number of outliers of your data set in function of T within the range. The idea is that once the threshold T is decided, all samples with components whose absolute values are larger than T are removed from the data set.
+
+
+5. Investigate the prediction error of a regressor in function of T for your data set. Start with the initial data set $S=X_{5}$ (the design matrix whose feature columns are standardized) and produce reduced data sets $S_{1},...,S_{10}$ for $T=10,20,30,...100$. For each $S_{i}$ use linear regression and random forest regression and evaluate the learned models. Assess the effect of outlier removal for both methods by producing a plot that shows the error (NMAE) in function of T.
+
+
+6. (Optional) Investigate the distribution of the prediction error. In step 5, use 10-fold cross-validation. Present the results in a plot that shows the mean of 10 values and the 95% confidence interval in function of T.
+
+
+7. Engineering perspective: Which considerations influence the choice of the threshold T for the use case of this project: estimating service metrics from device measurements?
