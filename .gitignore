@@ -1,2 +1,11 @@
 /datasets/
-# /task_2/*.joblib
+/task_1/.ipynb_checkpoints/
+/task_1/*.joblib
+/task_2/.ipynb_checkpoints/
+/task_2/*.joblib
+/task_3/.ipynb_checkpoints/
+/task_3/*.joblib
+/task_4/.ipynb_checkpoints/
+/task_4/*.joblib
+/task_5/.ipynb_checkpoints/
+/task_5/*.joblib
