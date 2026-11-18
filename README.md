@@ -63,3 +63,24 @@ Time experienced by clients.
 
 
 7. Engineering perspective: Which considerations influence the choice of the threshold T for the use case of this project: estimating service metrics from device measurements?
+
+
+### TASK IV: Predicting the Distribution of Target Variables using Histograms
+
+1. Use data set $X_5$ and $Y$. Remove outliers for a threshold that keeps 98% of the samples in the data set.
+
+2. The basic idea of this task is to discretize the target space $Y$ and use a histogram estimator for predicting $P(Y|X)$. This means that each $x \in X$ is mapped onto a histogram on $Y$.
+
+3. In the case of $Y$ representing the Video Frame Rate, the $y$ values are integers, e.g., 15 Frames/sec. Consider the histogram on the interval $y \in [0.5, 30.5]$ with a bin size of 1. This results in 30 bins, with midpoints $1, 2, .., 30$.
+
+4. In the case of $Y$ representing the Response Time, consider the histogram on the interval $y \in [y_{min}, y_{max}]$ whereby $y_{min}$ is the minimum $y$ value in the training set and $y_{max}$ is the maximum $y$ value. Divide this interval into 25 bins of equal size.
+
+5. Consider each bin of the histogram as a separate class and use a random forest classifier to predict the probability for each class. The predicted value is computed as the expectation based on the probability over the midpoint of each bin.
+
+6. To evaluate the accuracy of the method, compute the error of the predicted values with respect to the measured values over the test set. Express the error as $NMAE$. Compare the result with those from Tasks II and III.
+
+7. For illustration purposes, choose two $x$ samples from the test set and draw the two predicted histograms. For both histograms, indicate the measured $y$ values, and describe how you compute the $25^{th}$, $50^{th}$, and $95^{th}$ percentile values.
+
+8. Consider the $x$ samples in your data set that belong to the first hour (3600 seconds) of the experiment. Produce a time series plot that shows the predicted $25^{th}$, $50^{th}$, and $95^{th}$ percentile values of the target $Y$, together with the measured values.
+
+9. To evaluate the accuracy of the predicted percentile values, you compute $\frac{1}{n} \sum_{t=1}^{n} \mathbb{1}\{y^{(t)} \leq a_{perc}(x^{(t)})\}$, for $perc = 0.25, 0.5,$ and $0.95$ on the above samples. In the formula, $(y^{(t)}, x^{(t)}), t = 1...n$ are the samples of the test set. $a_{perc}(x^{(t)})$ is the predicted percentile value for $x^{(t)}$. You can obtain this value from the predicted histogram for $x^{(t)}$. $\mathbb{1}\{Q\}$ denotes the indicator function, which takes the value $1$ if $Q$ is true, and the value $0$ otherwise. The summation is over the test set. The formula is a consistent estimator of the true coverage $perc$ of the quantile predictor on the test distribution.
